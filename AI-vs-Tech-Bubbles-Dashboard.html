@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Is AI a Bubble? | Rest Assured Wealth Study</title>
+<style>
+:root{
+  --bg:#0A0E1A; --panel:#131A2E; --panel2:#10182E; --cyan:#4CC9F0; --gold:#C4A882;
+  --green:#6BBA8C; --red:#E07070; --orange:#E8A878; --txt:#E8E0D0; --mut:#8898AA; --line:#2A3560;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  -webkit-font-smoothing:antialiased;}
+a{color:var(--cyan);}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px;}
+.brandbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding:14px 16px;max-width:1180px;margin:0 auto;}
+.logo{width:42px;height:42px;border-radius:9px;background:linear-gradient(135deg,#4CC9F0,#3a9ec0);
+  display:flex;align-items:center;justify-content:center;font-weight:800;color:#06223a;font-size:15px;letter-spacing:.5px;}
+.brandtxt b{font-size:14px;letter-spacing:.6px;}
+.brandtxt span{display:block;font-size:11px;color:var(--mut);letter-spacing:.4px;margin-top:1px;}
+.brandright{margin-left:auto;text-align:right;}
+.brandright .tag{color:var(--cyan);font-size:11px;font-weight:700;letter-spacing:1.5px;}
+.brandright .by{color:var(--gold);font-size:11px;margin-top:2px;}
+.hero{text-align:center;padding:34px 10px 8px;}
+.hero h1{font-size:clamp(28px,6vw,46px);margin:0;font-weight:800;letter-spacing:-.5px;}
+.hero .sub{color:var(--gold);font-size:clamp(13px,2.5vw,16px);margin:10px auto 0;max-width:760px;}
+.hero .chain{color:var(--cyan);font-size:11px;letter-spacing:1px;margin-top:14px;}
+.stats{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin:26px 0 6px;}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 22px;min-width:150px;flex:1 1 150px;max-width:300px;}
+.stat .n{font-size:28px;font-weight:800;}
+.stat .l{color:var(--mut);font-size:12px;margin-top:4px;line-height:1.4;}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:26px 0 22px;position:sticky;top:0;
+  background:var(--bg);padding:12px 0;z-index:20;border-bottom:1px solid var(--line);}
+.tab{background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:9px 16px;border-radius:999px;
+  font-size:13px;font-weight:600;cursor:pointer;transition:.15s;white-space:nowrap;}
+.tab:hover{color:var(--txt);}
+.tab.active{background:linear-gradient(135deg,#4CC9F0,#3a9ec0);color:#06223a;border-color:transparent;}
+.tab.star{border-color:var(--gold);color:var(--gold);}
+.tab.star.active{background:linear-gradient(135deg,#C4A882,#a98e63);color:#1a1305;border-color:transparent;}
+.view{display:none;animation:fade .25s ease;}
+.view.show{display:block;}
+@keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:18px;}
+.card h2{margin:0 0 4px;font-size:18px;color:var(--cyan);letter-spacing:.3px;}
+.card .csub{color:var(--mut);font-size:13px;margin:0 0 16px;}
+.bars{display:flex;flex-direction:column;gap:9px;}
+.barrow{display:grid;grid-template-columns:130px 1fr 56px;align-items:center;gap:10px;font-size:12.5px;}
+.barrow .lab{color:var(--txt);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bartrack{background:#0c1426;border-radius:6px;height:20px;position:relative;overflow:hidden;}
+.barfill{height:100%;border-radius:6px;}
+.barval{font-weight:700;font-size:12px;}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line);}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:12.5px;}
+th{background:#0e1730;color:var(--cyan);text-align:left;padding:11px 12px;font-weight:700;position:sticky;top:0;
+  border-bottom:1px solid var(--line);white-space:nowrap;}
+td{padding:10px 12px;border-bottom:1px solid #1b2540;color:var(--txt);vertical-align:top;}
+tr:last-child td{border-bottom:none;}
+.rowAI td{background:#0d2233;color:var(--cyan);font-weight:600;}
+.pos{color:var(--green);font-weight:700;} .neg{color:var(--red);font-weight:700;} .tbd{color:var(--cyan);font-weight:700;}
+.selrow{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+.chip{background:var(--panel);border:1px solid var(--line);color:var(--mut);padding:7px 12px;border-radius:999px;
+  font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;}
+.chip.active{border-color:var(--cyan);color:var(--txt);}
+.dot{width:9px;height:9px;border-radius:50%;}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:6px 0 4px;}
+.metric{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;}
+.metric .k{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.5px;}
+.metric .v{font-size:15px;font-weight:700;margin-top:4px;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:680px){.split{grid-template-columns:1fr;}.barrow{grid-template-columns:96px 1fr 50px;}}
+ul.lessons{margin:8px 0 0;padding-left:18px;} ul.lessons li{margin-bottom:7px;color:var(--txt);font-size:13px;line-height:1.45;}
+.co{border-left:3px solid var(--gold);padding:8px 12px;margin-bottom:8px;background:var(--panel2);border-radius:0 8px 8px 0;}
+.co .nm{font-weight:700;font-size:13px;} .co .pk{color:var(--green);font-size:12px;margin-top:3px;} .co .ps{color:var(--mut);font-size:12px;margin-top:2px;}
+.pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;}
+.stage{display:flex;gap:14px;margin-bottom:14px;align-items:flex-start;}
+.stagenum{flex:none;width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+  font-weight:800;color:#06223a;font-size:16px;}
+.stage h3{margin:0 0 4px;font-size:15px;} .stage p{margin:3px 0;font-size:13px;color:var(--mut);}
+.stage .ai{color:var(--cyan);font-size:12.5px;margin-top:5px;}
+.aihere{background:#0d2233;border:1px dashed var(--cyan);color:var(--cyan);font-size:11px;font-weight:700;
+  padding:2px 9px;border-radius:999px;margin-left:8px;}
+.foot{border-top:1px solid var(--line);margin-top:30px;padding:18px 16px 0;color:var(--mut);font-size:11.5px;line-height:1.6;text-align:center;}
+.foot b{color:var(--gold);}
+.callout{background:#0d2233;border:1px solid var(--cyan);border-radius:12px;padding:16px 18px;margin-bottom:18px;}
+.callout .q{color:var(--txt);font-size:14px;font-style:italic;} .callout .a{color:var(--cyan);font-size:12px;margin-top:6px;font-weight:700;}
+/* deep-dive additions */
+.narr{color:var(--txt);font-size:13.5px;line-height:1.6;margin:0 0 14px;}
+.subhead{color:var(--gold);font-size:12.5px;font-weight:700;letter-spacing:.5px;margin:20px 0 9px;text-transform:uppercase;}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:12px;}
+.legend span{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut);}
+.legend i{width:16px;height:3px;border-radius:2px;display:inline-block;}
+.regime{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;}
+.regime .rg{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:14px;border-top:3px solid var(--line);}
+.regime .rg.a{border-top-color:var(--green);} .regime .rg.b{border-top-color:var(--red);} .regime .rg.c{border-top-color:var(--gold);}
+.regime .rg .t{font-size:12.5px;font-weight:700;margin-bottom:8px;color:var(--txt);}
+.regime .rg .r{font-size:20px;font-weight:800;line-height:1.3;}
+.regime .rg .d{font-size:12px;color:var(--mut);margin-top:8px;line-height:1.45;}
+.scen{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+@media(max-width:680px){.scen{grid-template-columns:1fr;}}
+.scen .sc{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;border-top:4px solid var(--red);}
+.scen .sc.two{border-top-color:var(--green);}
+.scen .sc h3{margin:0 0 8px;font-size:15px;color:var(--txt);}
+.scen .sc .ph{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--mut);text-transform:uppercase;}
+.scen .sc p{font-size:13px;color:var(--txt);line-height:1.55;margin:8px 0 0;}
+.par td:first-child{color:var(--gold);font-weight:700;}
+.par .dc{color:var(--orange);} .par .aic{color:var(--cyan);}
+.par table{min-width:560px;}
+.arrow{color:var(--mut);font-weight:700;}
+</style>
+</head>
+<body>
+<div class="brandbar">
+  <div class="logo">RA</div>
+  <div class="brandtxt"><b>REST ASSURED WEALTH ADVISORS</b><span>Mutual Fund Distribution · Wealth Studies</span></div>
+  <div class="brandright"><div class="tag">WEALTH STUDY</div><div class="by">Dashboard by CA Kshitij Verma · Rest Assured MFD</div></div>
+</div>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>Is AI a Bubble?</h1>
+    <div class="sub">What 200 Years of Technology Manias Tell Us — from Canals to Artificial Intelligence</div>
+    <div class="chain">CANALS · RAILWAYS · TELEGRAPH · ELECTRICITY · AUTOS · RADIO · PC · INTERNET · AI</div>
+    <div class="stats">
+      <div class="stat"><div class="n" style="color:var(--cyan)">13</div><div class="l">manias compared, 1790s &rarr; today</div></div>
+      <div class="stat"><div class="n" style="color:var(--red)">&minus;78%</div><div class="l">median crash from peak across cycles</div></div>
+      <div class="stat"><div class="n" style="color:var(--green)">~1&ndash;2%</div><div class="l">of new entrants become the lasting winners</div></div>
+    </div>
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-v="overview">Overview</div>
+    <div class="tab star" data-v="dotcom">&#9733; Dot-Com vs AI</div>
+    <div class="tab" data-v="table">Master Table</div>
+    <div class="tab" data-v="detail">Cycle Explorer</div>
+    <div class="tab" data-v="winners">Winners vs Losers</div>
+    <div class="tab" data-v="cycle">The 5 Stages</div>
+  </div>
+
+  <!-- OVERVIEW -->
+  <div class="view show" id="v-overview">
+    <div class="callout">
+      <div class="q">"The four most expensive words in investing are 'this time it's different.'"</div>
+      <div class="a">&mdash; Sir John Templeton</div>
+    </div>
+    <div class="card">
+      <h2>Crash Depth by Bubble</h2>
+      <p class="csub">Every mania mean-reverts. The depth of the eventual crash is almost always underestimated at the peak.</p>
+      <div class="bars" id="crashBars"></div>
+    </div>
+    <div class="card">
+      <h2>Peak Gains Were Real Too</h2>
+      <p class="csub">The upside is exactly what pulls capital in. Both can be true: a genuine technology AND a financial bubble. Log scale.</p>
+      <div class="bars" id="gainBars"></div>
+    </div>
+  </div>
+
+  <!-- DOT-COM vs AI DEEP DIVE -->
+  <div class="view" id="v-dotcom">
+    <div class="card">
+      <h2>Dot-Com (TMT) vs AI &mdash; The Macro Parallel</h2>
+      <p class="csub">Global Markets &amp; Regime Shifts: what the 2000 TMT meltdown teaches the AI era. Historical statistical modelling, 1995&ndash;2007.</p>
+      <p class="narr">During the late-1990s TMT mania, global capital developed severe geographic <b>tunnel vision</b>. As cash flooded into Wall Street tech, non-US markets were dismissed as stagnant laggards &mdash; old-economy developed markets (UK/Europe, asset-heavy banks, staples and oil majors like BP &amp; Shell) and crisis-scarred emerging markets (SE Asia after the 1997 Asian crisis; Latin America after the 1998 Russian/Brazilian defaults), with crude oil bottoming near $10/barrel. Then March 2000 arrived &mdash; and the same statistical pattern is now the template for an AI reversal.</p>
+      <div class="dgrid">
+        <div class="metric"><div class="k">NASDAQ, 1999 alone</div><div class="v pos">+85.6%</div></div>
+        <div class="metric"><div class="k">NASDAQ peak&rarr;trough '00&ndash;'02</div><div class="v neg">&minus;78%</div></div>
+        <div class="metric"><div class="k">Cross-region correlation in crash</div><div class="v" style="color:var(--gold)">0.85&ndash;0.99</div></div>
+        <div class="metric"><div class="k">LatAm at EM super-cycle peak</div><div class="v pos">+47%/yr</div></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>The Full Round-Trip: 1995 &rarr; 2007</h2>
+      <p class="csub">Growth of 100 across five regions. Watch the NASDAQ spike-and-crash vs the value/EM super-cycle that followed the wreckage.</p>
+      <div id="lineChart" class="svgwrap"></div>
+      <div class="legend" id="lineLegend"></div>
+    </div>
+
+    <div class="card">
+      <h2>Three Regimes, Three Outcomes</h2>
+      <p class="csub">Annual total returns by phase. Swipe each table sideways on mobile.</p>
+      <div class="subhead">1 &middot; The Run-Up &mdash; 1995&ndash;1999 (tunnel vision)</div>
+      <div class="tablewrap"><table id="t-runup"></table></div>
+      <div class="subhead">2 &middot; The Meltdown &mdash; 2000&ndash;2003 (no escape)</div>
+      <div class="tablewrap"><table id="t-melt"></table></div>
+      <div class="subhead">3 &middot; The Decoupling &mdash; 2003&ndash;2007 (EM super-cycle)</div>
+      <div class="tablewrap"><table id="t-decoup"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>Correlation Regime Shift &mdash; Why Diversification Failed When It Mattered</h2>
+      <p class="csub">A blind view of 1995&ndash;2003 hides the structural break. Split by regime, the diversification maths inverts.</p>
+      <div class="regime">
+        <div class="rg a"><div class="t">Regime A &mdash; Expansion (1995&ndash;99)</div><div class="r" style="color:var(--green)">r &asymp; &minus;0.49</div><div class="d">EM vs S&amp;P 500. Even S&amp;P vs NASDAQ ran <b style="color:var(--green)">r = &minus;0.44</b> &mdash; growth derivatives decoupled. International assets were genuine diversifiers.</div></div>
+        <div class="rg b"><div class="t">Regime B &mdash; Liquidation (2000&ndash;03)</div><div class="r" style="color:var(--red)">r = 0.85&ndash;0.99</div><div class="d">All five regions surged toward unity. Margin calls liquidated foreign assets indiscriminately &mdash; the whole world became one risk pool exactly when you needed diversification.</div></div>
+        <div class="rg c"><div class="t">Aftermath &mdash; Decoupling (2003&ndash;07)</div><div class="r" style="color:var(--gold)">r = 0.89</div><div class="d">SE Asia vs NASDAQ stayed tightly bound &mdash; the <b style="color:var(--gold)">Finland/Nokia</b> hardware-proxy bond held even as software multiples collapsed.</div></div>
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="q">The Hardware Proxy Phenomenon: even after software valuations collapsed, the physical network buildout continued. SE Asia (Taiwan, South Korea) became the global supply factory floor &mdash; turning tech-infrastructure demand into high-margin physical production profits. This is the &quot;Finland/Nokia&quot; effect.</div>
+      <div class="a">Today's equivalents: Taiwan (TSMC) &amp; South Korea (Samsung / SK Hynix) &mdash; the physical proxies for AI infrastructure.</div>
+    </div>
+
+    <div class="card">
+      <h2>Side-by-Side: 2000 Dot-Com &harr; Today's AI</h2>
+      <p class="csub">The roles are the same; only the names have changed.</p>
+      <div class="tablewrap par"><table id="parTable"></table></div>
+    </div>
+
+    <div class="card">
+      <h2>The Modern AI Reversal Map &mdash; A Two-Phase Playbook</h2>
+      <p class="csub">If the concentrated US AI trade reverses, history points to a high-probability two-phase sequence.</p>
+      <div class="scen">
+        <div class="sc">
+          <div class="ph">Phase 1</div>
+          <h3>The Global Systemic Flush (correlation spike)</h3>
+          <p>If US AI hyper-scalers undergo a major derating, a global margin call pulls down all asset classes at once. <b>Do not expect decoupling on day one.</b> Modern EM anchors &mdash; Taiwan (TSMC), South Korea (Samsung/SK Hynix) &mdash; are the physical AI proxies and absorb the initial shock, spiking cross-border correlations toward 1. This is the Finland/Nokia risk of 2000, replayed.</p>
+        </div>
+        <div class="sc two">
+          <div class="ph">Phase 2</div>
+          <h3>Secular Real-Asset Outperformance</h3>
+          <p>Once abstract multiple-inflation washes out, capital migrates into compressed, low-P/E regions priced on tangible metrics. A declining Dollar Index (DXY) historically hands monetary tailwinds to developing economies. Commodity-rich and heavy-industrial regions &mdash; Latin America, India's domestic supply chains &mdash; cleanly decouple from US software multiples into a multi-year cyclical outperformance.</p>
+        </div>
+      </div>
+      <div class="metric" style="margin-top:14px;border-color:var(--gold)">
+        <div class="k" style="color:var(--gold)">What this means for a Rest Assured client</div>
+        <div class="v" style="font-size:13px;font-weight:600;color:var(--txt)">Don't rely on geography alone to diversify an AI shock &mdash; in Phase 1 everything falls together. Build the cushion <i>before</i> the flush: keep quality-and-duration discipline, hold dry powder, and pre-plan a staggered rotation (SIP/STP) into low-P/E domestic and EM real-asset exposure for Phase 2. India sits on the favourable side of this map.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="view" id="v-table">
+    <div class="card">
+      <h2>Master Comparison &mdash; 13 Technology Cycles</h2>
+      <p class="csub">Same shape every time: a real innovation, a financing frenzy, a crash, then a handful of durable winners. Swipe table sideways on mobile.</p>
+      <div class="tablewrap"><table id="macroTable"></table></div>
+      <p class="csub" style="margin-top:12px">Ford returned 3,550&times; but was <b style="color:var(--gold)">private</b> &mdash; inaccessible to public investors. Being right on the technology &ne; being able to own the winner.</p>
+    </div>
+  </div>
+
+  <!-- DETAIL -->
+  <div class="view" id="v-detail">
+    <div class="selrow" id="chips"></div>
+    <div id="detailBody"></div>
+  </div>
+
+  <!-- WINNERS -->
+  <div class="view" id="v-winners">
+    <div class="card">
+      <h2>Winners vs Losers &mdash; the Historical Scorecard</h2>
+      <p class="csub">~1&ndash;2% became durable winners; the rest were acquired, went bankrupt, or limped on.</p>
+      <div class="tablewrap"><table id="wlTable"></table></div>
+    </div>
+  </div>
+
+  <!-- CYCLE -->
+  <div class="view" id="v-cycle">
+    <div class="card">
+      <h2>The Five-Stage Cycle &mdash; and Where AI Sits</h2>
+      <p class="csub">AI is in late Boom / early Euphoria: a genuine general-purpose technology, real revenue at the infrastructure layer, valuations increasingly priced on narrative.</p>
+      <div id="stages"></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div><b>Prepared by CA Kshitij Verma &middot; Rest Assured MFD</b> &mdash; Rest Assured Wealth Advisors &middot; Mutual Fund &amp; NBFC Deposit Distribution</div>
+    <div style="margin-top:6px">For client education and discussion only &middot; Not investment advice &middot; Mutual fund investments are subject to market risks &mdash; read all scheme-related documents carefully &middot; Past performance is not indicative of future results.</div>
+    <div style="margin-top:6px;color:#5b6b82">Sources: "Engines That Move Markets" &mdash; Alasdair Nairn (2nd Ed.) &middot; Global Markets &amp; Regime Shifts: TMT Bubble Lessons for the AI Era (macro statistical modelling).</div>
+  </div>
+</div>
+
+<script>
+const D = {"BUBBLES":{"canals":{"id":"canals","era":"1790–1850","label":"British Canals","color":"#5B7FA6","accent":"#A8C6E8","icon":"⛵","tagline":"Infrastructure Replaced Overnight","peakYear":"1824","crashYear":"1830s","risePct":100,"fallPct":-80,"recoverYears":"Never (obsolete)","capitalRaised":"£12m (≈$12bn today)","keyTrigger":"Railway competition + interest rate rise","interestRates":"Low → Rising 1840s","fraud":"Low","keyCompanies":[{"name":"Grand Junction Canal Co.","peak":"~10% annual dividend, 2× price gain 1811–1825","post":"Gradual secular decline from 1830s, terminal by 1850s"},{"name":"Bridgewater Canal","peak":"Monopoly returns, strong dividends","post":"Absorbed/obsolete vs railways"}],"lessons":["Heavy capex + no barriers = destruction by next tech","Identify losers early — canals couldn't match railway cost curve","Even profitable infrastructure can be made redundant"],"analogyAI":"Legacy data center operators vs cloud hyperscalers","investorOutcome":"Negative real returns over full cycle; dividends partially offset capital losses","peakValMetric":"3× govt bond yield in dividends at peak","companies_data":[{"name":"Grand Junction","peakReturn":100,"postCrash":-75,"recovery":0},{"name":"Bridgewater","peakReturn":120,"postCrash":-80,"recovery":0},{"name":"Thames & Severn","peakReturn":80,"postCrash":-90,"recovery":0}]},"railways":{"id":"railways","era":"1825–1850","label":"British Railways","color":"#8B5E3C","accent":"#D4A574","icon":"🚂","tagline":"The First Modern Bubble","peakYear":"1845–46","crashYear":"1847–48","risePct":150,"fallPct":-85,"recoverYears":"50+ years (never in real terms)","capitalRaised":"£132m in 1846 alone (≈£95bn today)","keyTrigger":"BoE rate hike 2.5%→3%+ in Oct 1845; Irish famine; overbuilding","interestRates":"2.5% at peak → 5%+ crash trigger","fraud":"High (George Hudson 'Railway King')","keyCompanies":[{"name":"York & North Midland (Hudson)","peak":"6% dividend declared, scrips at 20× gearing","post":"Fraud exposed; shares collapsed; Hudson fled"},{"name":"Great Western Railway","peak":"Dividends 2–4× bond yields","post":"Survived but weak returns for 50 yrs"},{"name":"Midland Railway","peak":"Strong price gains pre-1845","post":"Below-market returns 1850–1900"}],"lessons":["First-mover advantage erased without barriers to entry","Geared scrip (20× leverage) amplified both gains and losses","Press promoters mirror modern sell-side analysts","Quality companies survived but still delivered poor investor returns"],"analogyAI":"AI infrastructure capex boom — who pays for the excess GPU clusters?","investorOutcome":"Negative real/relative returns over 50 years; peak investors never recovered","peakValMetric":"Scrips trading at 20× gearing; dividends 3× Consols yield","companies_data":[{"name":"York & N. Midland","peakReturn":150,"postCrash":-90,"recovery":5},{"name":"Great Western","peakReturn":120,"postCrash":-70,"recovery":30},{"name":"Midland Rly","peakReturn":100,"postCrash":-65,"recovery":35},{"name":"Lancashire & Yorkshire","peakReturn":80,"postCrash":-60,"recovery":25}]},"usRailroads":{"id":"usRailroads","era":"1850–1900","label":"US Railroads","color":"#7A4F6D","accent":"#C49AB8","icon":"🛤️","tagline":"Robber Barons & Transcontinentals","peakYear":"1870s","crashYear":"1873 & 1893","risePct":150,"fallPct":-70,"recoverYears":"10–20 years (per cycle)","capitalRaised":"Govt subsidies: Central Pacific $24m + 9m acres","keyTrigger":"Overbuilding, corruption (Credit Mobilier), two panics (1873, 1893)","interestRates":"Tight post-Civil War","fraud":"Very High (Credit Mobilier, stock watering)","keyCompanies":[{"name":"New York Central (Vanderbilt)","peak":"$25→$150 in Erie war; $50→$600 post-consolidation","post":"Steady returns but diluted by stock issuance; EPS stagnated"},{"name":"Erie Railroad (Gould/Fisk)","peak":"Share price rose $50→$80 during manipulation","post":"Collapsed; serial fraud; worthless"},{"name":"Union Pacific","peak":"Govt bond + land subsidy driven surge","post":"Near bankruptcy 1893; reorganized"}],"lessons":["Stock watering destroys shareholder value even in growing industries","'Robber baron' insiders captured most value; outside investors lost","Consolidation eventually rewarded — but after severe losses"],"analogyAI":"AI model consolidation — only 2–3 frontier labs may survive","investorOutcome":"European investors lost ~$600m ($50bn today) in bankruptcies alone","peakValMetric":"NYC stock $50→$600 (1860s); Erie manipulated repeatedly","companies_data":[{"name":"NY Central","peakReturn":600,"postCrash":-55,"recovery":60},{"name":"Erie RR","peakReturn":60,"postCrash":-95,"recovery":0},{"name":"Union Pacific","peakReturn":200,"postCrash":-80,"recovery":40},{"name":"Central Pacific","peakReturn":180,"postCrash":-70,"recovery":35}]},"telegraph":{"id":"telegraph","era":"1844–1900","label":"Telegraph / Western Union","color":"#4A7C59","accent":"#9DD5B0","icon":"📡","tagline":"The First Information Network","peakYear":"1870s","crashYear":"1880s–1900 (slow decline)","risePct":200,"fallPct":-90,"recoverYears":"Never (replaced by telephone)","capitalRaised":"$225m ($18bn today) raised by 1,700+ competitor companies","keyTrigger":"Bell telephone patent upheld 1879; Western Union surrendered telephones","interestRates":"Moderate","fraud":"Moderate","keyCompanies":[{"name":"Western Union (dominant)","peak":"80% US telegraph market; strong dividend","post":"Slow secular decline post-1880; EPS fell as telephone grew"},{"name":"American Union (Gould)","peak":"Speculative surge forcing WU capitulation","post":"Absorbed by Western Union"},{"name":"People's Telephone Co.","peak":"$5m raised on fraudulent patent claim","post":"Worthless; litigation lost"}],"lessons":["Market leader (WU) refused to buy Bell's telephone for $100,000","Once a technology's replacement is clear, exit quickly","Diversification into new technology is very rare for incumbents"],"analogyAI":"Traditional search engines vs LLM-native search","investorOutcome":"WU shareholders: reasonable returns through 1880s, then -90% vs telephone owners","peakValMetric":"WU at 80% market share; Bell stock $50→$500 in 1879","companies_data":[{"name":"Western Union","peakReturn":200,"postCrash":-90,"recovery":10},{"name":"American Bell","peakReturn":1000,"postCrash":-30,"recovery":100},{"name":"Am. Union (Gould)","peakReturn":50,"postCrash":-100,"recovery":0}]},"telephone":{"id":"telephone","era":"1876–1920","label":"Telephone / AT&T","color":"#2E6B8A","accent":"#7BC4E2","icon":"☎️","tagline":"Patent Monopoly to Regulated Giant","peakYear":"1880s (patent era)","crashYear":"1907 (near insolvency)","risePct":1000,"fallPct":-50,"recoverYears":"5–10 years under Vail","capitalRaised":"$130m debt raise in 1907 alone ($7.5bn today)","keyTrigger":"Patent expiry 1893; AT&T overexpansion; 1907 financial panic","interestRates":"Rising 1907","fraud":"Low","keyCompanies":[{"name":"American Bell / AT&T","peak":"Stock $50→$500 (1879); 16% CAGR revenues 1880–95; dividend = paid-in capital over time","post":"EPS halved 1900–1907; then stable regulated returns under Vail"},{"name":"Western Electric (manuf.)","peak":"Strong returns inside Bell system","post":"Retained as AT&T's manufacturing arm"},{"name":"1,700+ independent cos.","peak":"$225m raised; some market share gains","post":"Almost all failed or absorbed"}],"lessons":["Patent monopoly = exceptional early returns; expiry = competition & margin compression","Pivoting to regulation saved AT&T for 60 more years","Western Union's $100,000 mistake: the costliest pass in business history"],"analogyAI":"Foundational AI model providers — can patents/moats protect them?","investorOutcome":"5× total return first 20 yrs, 2× next 20 yrs; one of history's great compounders during patent era","peakValMetric":"AT&T revenue CAGR 16% for 15 years; profit margin >40% at peak","companies_data":[{"name":"Am. Bell/AT&T","peakReturn":1000,"postCrash":-50,"recovery":200},{"name":"Western Electric","peakReturn":500,"postCrash":-20,"recovery":150},{"name":"Independent cos.","peakReturn":100,"postCrash":-90,"recovery":5}]},"electricLight":{"id":"electricLight","era":"1878–1900","label":"Electric Light (Edison / GE)","color":"#C4951A","accent":"#F5D78E","icon":"💡","tagline":"The Brush Bubble & Edison's Triumph","peakYear":"1879–1882 (Brush bubble)","crashYear":"1882–1883","risePct":300,"fallPct":-85,"recoverYears":"GE emerged dominant by 1892 merger","capitalRaised":"Edison Electric Light Co. recapitalized multiple times; GE formed 1892","keyTrigger":"AC/DC wars; Brush arc-lighting bubble burst; consolidation into GE/Westinghouse","interestRates":"Moderate","fraud":"Moderate (Brush speculation)","keyCompanies":[{"name":"Brush Electric (arc lighting)","peak":"Speculative bubble; rapid rise","post":"Collapsed as incandescent proved superior"},{"name":"Edison Electric Light Co.","peak":"Share price surged on Edison name; volatile","post":"Merged into GE 1892; GE became dominant compounder"},{"name":"General Electric (post-1892)","peak":"Consolidated winner — strong LT returns","post":"One of 20th century's greatest compounders"},{"name":"Westinghouse","peak":"AC victory in 'current wars'; strong position","post":"Solid returns; GE remained dominant"}],"lessons":["Arc lighting (Brush) vs incandescent = superior tech wins","Consolidation (GE merger 1892) created the enduring winner","Backing the right standard (AC vs DC) was critical"],"analogyAI":"GPU vs custom ASIC (TPU/Trainium) — which compute standard wins?","investorOutcome":"Brush speculators: near-total loss. GE long-run investors: exceptional compound returns over 50+ years","peakValMetric":"Brush stocks +300% in months; Edison stock highly volatile until GE merger","companies_data":[{"name":"Brush Electric","peakReturn":300,"postCrash":-90,"recovery":0},{"name":"Edison Electric","peakReturn":200,"postCrash":-60,"recovery":100},{"name":"GE (post-1892)","peakReturn":500,"postCrash":-40,"recovery":400},{"name":"Westinghouse","peakReturn":150,"postCrash":-50,"recovery":80}]},"oil":{"id":"oil","era":"1859–1911","label":"Oil / Standard Oil","color":"#2D4739","accent":"#6BAE89","icon":"🛢️","tagline":"Rockefeller's Monopoly Machine","peakYear":"1870s–1900s","crashYear":"1866 (early); 1911 (trust busted)","risePct":400,"fallPct":-60,"recoverYears":"Bust into Standard Oil spinoffs (all rose post-breakup)","capitalRaised":"Standard Oil self-funded; no external equity needed","keyTrigger":"1866 oversupply crash; then Rockefeller consolidation; 1911 antitrust dissolution","interestRates":"Varied","fraud":"High (predatory pricing, bribery)","keyCompanies":[{"name":"Standard Oil (Rockefeller)","peak":"Return on assets 15–20%; market cap $400–600k ($35bn today); P/E 8–10×; dividend yield 7%","post":"Trust busted 1911 → 35 spinoffs; all rose post-breakup (Exxon, Chevron, Mobil, Amoco, etc.)"},{"name":"Standard Oil of California (Chevron)","peak":"Strong post-dissolution growth: NI ×10 from 1911–1920","post":"30%+ CAGR net income 1911–1920"},{"name":"Union Oil (Unocal)","peak":"Comparable returns to SoCal initially","post":"NI flat while Standard surged"}],"lessons":["Self-funded monopoly = no dilution = compounding book value for 6,000 shareholders","Antitrust breakup INCREASED total shareholder value","Cost-curve dominance (70% market share) is the ultimate moat"],"analogyAI":"Could AI leaders face antitrust-driven value-unlocking breakups?","investorOutcome":"6,000 Standard Oil shareholders: exceptional multi-decade compounding; post-breakup spinoffs all outperformed","peakValMetric":"ROA 15–20%; P/E 8–10×; 7% dividend yield; Rockefeller's stake worth $18m ($1.5bn) by 1880","companies_data":[{"name":"Standard Oil (pre-1911)","peakReturn":400,"postCrash":-30,"recovery":300},{"name":"Std Oil CA (Chevron)","peakReturn":1000,"postCrash":-20,"recovery":500},{"name":"Std Oil NY (Mobil)","peakReturn":600,"postCrash":-25,"recovery":400},{"name":"Union Oil","peakReturn":200,"postCrash":-40,"recovery":150}]},"automobile":{"id":"automobile","era":"1895–1930","label":"Automobiles","color":"#6B4226","accent":"#C4896F","icon":"🚗","tagline":"500 Companies → 3 Survivors","peakYear":"1920s","crashYear":"1929–1933","risePct":500,"fallPct":-90,"recoverYears":"GM/Ford: 10–15 years post-Depression","capitalRaised":"Hundreds of millions across 500+ entrants","keyTrigger":"Great Depression 1929; overproduction; technology standardization","interestRates":"Tight 1929+","fraud":"Moderate","keyCompanies":[{"name":"Ford Motor Co.","peak":"$100 invested in 1903 → $355,000 by 1919 (3,550×); ROA >60% through 1914; sales/NI CAGR 65%","post":"Private — excluded outside investors; Malcomson's $175k stake (1906) vs $19m+ true value"},{"name":"General Motors","peak":"Durant's acquisition spree; stock rose sharply 1915–1920","post":"Near bankruptcy 1920; rescued by DuPont/Morgan; became dominant"},{"name":"Duryea (first mover)","peak":"Won first US auto race 1895","post":"Company sold within 5 years; name disappeared"},{"name":"Studebaker","peak":"Strong 1920s returns","post":"Exposed by 1929 Depression; eventual bankruptcy"}],"lessons":["First-mover (Duryea) didn't win — Model T's cost curve was decisive","Ford's 3,550× return was locked up by private structure","500 auto companies → 3 survivors (Ford, GM, Chrysler) illustrates brutal selection"],"analogyAI":"1,000+ AI startups today → how many survive consolidation?","investorOutcome":"Ford: extraordinary (private, inaccessible to public). Most other auto stocks: 90% decline in Depression. GM: volatile but survived.","peakValMetric":"Ford ROA >60%; $100→$355,000 (3,550×) in 16 years","companies_data":[{"name":"Ford (private)","peakReturn":355000,"postCrash":0,"recovery":0},{"name":"General Motors","peakReturn":500,"postCrash":-85,"recovery":200},{"name":"Studebaker","peakReturn":300,"postCrash":-95,"recovery":10},{"name":"Duryea","peakReturn":100,"postCrash":-100,"recovery":0}]},"radio":{"id":"radio","era":"1895–1935","label":"Wireless / Radio / RCA","color":"#5C3A6E","accent":"#B08EC4","icon":"📻","tagline":"Concept Stocks & the 1929 Peak","peakYear":"1929 (RCA peak)","crashYear":"1929–1933","risePct":500,"fallPct":-97,"recoverYears":"15+ years","capitalRaised":"Am. Wireless: $5m ($345m today) raised for zero-revenue company","keyTrigger":"1929 Wall Street Crash; radio set market saturation; Depression","interestRates":"Tight 1929+","fraud":"Very High (De Forest, Am. Wireless, United Wireless)","keyCompanies":[{"name":"RCA (government-created monopoly)","peak":"Sales +100% p.a. pre-1929; flagshi stock of the era; patent pool vs AT&T/GE/Westinghouse","post":"Share price collapsed 97% post-1929; took 15+ years to recover"},{"name":"Marconi (British)","peak":"Pioneer but weak investor returns; 5% ROA at best","post":"American assets taken over to form RCA at a fraction of true value"},{"name":"De Forest Radio Co.","peak":"$15m ($1bn today) raised on stock promotion; share rose then crashed","post":"$50 invested = $0.85 by 1907; bankrupt"},{"name":"United Wireless","peak":"Stock promotions via press","post":"Bankrupt; absorbed by Marconi"},{"name":"American Wireless T&T","peak":"$5m ($345m) raised for pure stock scam","post":"Zero; principals imprisoned"}],"lessons":["Of 150 wireless companies advertised 1901–02: only 1 paid any dividend, at less than half IPO price","RCA: government-created monopoly generated real profits but investors still lost 97% in Crash","De Forest's diary: 'The suckers will begin to bite. Wireless is the bait'"],"analogyAI":"2024–25 AI startup wave: vast majority will return zero to investors","investorOutcome":"Marconi shareholders: poor (bought out below fair value). RCA peak investors: -97%. De Forest investors: total loss.","peakValMetric":"RCA peak: flagshi stock of 1920s bubble; earnings collapsed with Depression","companies_data":[{"name":"RCA","peakReturn":500,"postCrash":-97,"recovery":40},{"name":"Brit. Marconi","peakReturn":100,"postCrash":-70,"recovery":15},{"name":"De Forest","peakReturn":200,"postCrash":-100,"recovery":0},{"name":"United Wireless","peakReturn":150,"postCrash":-100,"recovery":0}]},"computers":{"id":"computers","era":"1950–1990","label":"Computers / IBM","color":"#1A3A5C","accent":"#5B8DB8","icon":"🖥️","tagline":"Mainframe Dominance to PC Disruption","peakYear":"1960s–70s (IBM peak)","crashYear":"1990s (IBM's near-death)","risePct":1000,"fallPct":-60,"recoverYears":"Restructured; Gerstner saved IBM 1993+","capitalRaised":"IBM self-funded; $100k seed for Harvard Mark I","keyTrigger":"PC disruption broke IBM's mainframe lock; debt/equity >100%","interestRates":"Varied","fraud":"Low","keyCompanies":[{"name":"IBM","peak":"Income CAGR 15–20% (early); near-exponential growth 1950–70; ROE well in double-digits","post":"PC commoditization; near bankruptcy early 1990s; debt/equity >100%; ROA fell despite rising ROE (financial engineering)"},{"name":"Burroughs Adding Machine","peak":"NI margin 20–50%; cash built up; book value 4× over 10 years → 30–40% total return expected","post":"Margins compressed as competition arrived; became part of Unisys"},{"name":"NCR","peak":"Market leader in cash registers; strong margins","post":"Competed well into mainframe era; then struggled"}],"lessons":["IBM's dominance was built on leasing+service, not just hardware","PC commoditization (open architecture) destroyed IBM's margin moat","Debt/equity >100% + rising ROE = financial engineering masking profitability decline"],"analogyAI":"Vertically integrated AI stack vs commodity model APIs?","investorOutcome":"IBM 1950s–70s investors: exceptional. 1980s–90s investors: significant losses. Gerstner-era buyers: strong recovery.","peakValMetric":"IBM revenue and NI: near-exponential 1950–70. ROC in double digits throughout.","companies_data":[{"name":"IBM (1950–70)","peakReturn":1000,"postCrash":-60,"recovery":300},{"name":"Burroughs","peakReturn":400,"postCrash":-70,"recovery":50},{"name":"NCR","peakReturn":300,"postCrash":-65,"recovery":60},{"name":"Sperry/Unisys","peakReturn":200,"postCrash":-80,"recovery":20}]},"pcSemiconductor":{"id":"pcSemiconductor","era":"1975–2000","label":"PC & Semiconductors","color":"#1E5C4A","accent":"#5EBD9E","icon":"💾","tagline":"Intel Inside, Microsoft Everywhere","peakYear":"1999–2000","crashYear":"2000–2002","risePct":2000,"fallPct":-80,"recoverYears":"Intel/MSFT: 10–15 years to new highs","capitalRaised":"Billions in venture/public markets","keyTrigger":"Internet bubble burst; PC market saturation; Asian memory competition","interestRates":"Rising 2000","fraud":"Moderate (options backdating era)","keyCompanies":[{"name":"Intel","peak":"Dominant microprocessor monopoly; branded 'Intel Inside' campaign; strong margins","post":"Missed mobile (ARM); missed AI chip wave; now primarily fab business"},{"name":"Microsoft","peak":"OS monopoly via MS-DOS/Windows; exceptional margins sustained for decades","post":"Missed mobile; cloud pivot under Nadella saved the company"},{"name":"Apple (1980s–90s)","peak":"Strong early returns; then strategic errors vs Wintel","post":"Near bankruptcy 1997; Jobs return → iPhone (2007) = greatest comeback"},{"name":"Lotus Corporation","peak":"1-2-3 dominated spreadsheets; rapid revenue growth","post":"Microsoft Office killed it; absorbed by IBM"}],"lessons":["Control the OS or the chip — not both is fragile","Open architecture (IBM PC) commoditized hardware; branded components (Intel/MSFT) won","Apple: near-death from not controlling OS → reinvention via hardware design + ecosystem"],"analogyAI":"Nvidia's GPU monopoly vs AMD, custom ASICs — same dynamics playing out now","investorOutcome":"Intel/MSFT 1980–2000: phenomenal. Post-2000 peak: -80%+ before recovery. Apple 1980–97: disappointing; 1997–now: historic.","peakValMetric":"MSFT peak 2000: ~60× sales. Intel at peak: ~40× earnings. Nasdaq 5,049 peak March 2000.","companies_data":[{"name":"Microsoft","peakReturn":2000,"postCrash":-65,"recovery":600},{"name":"Intel","peakReturn":1500,"postCrash":-80,"recovery":200},{"name":"Apple","peakReturn":500,"postCrash":-70,"recovery":10000},{"name":"Lotus","peakReturn":300,"postCrash":-90,"recovery":0}]},"internet":{"id":"internet","era":"1994–2010","label":"Internet / Dot-Com","color":"#8B1A1A","accent":"#E07070","icon":"🌐","tagline":"The Greatest Bubble of All","peakYear":"March 2000 (Nasdaq 5,049)","crashYear":"2000–2002","risePct":400,"fallPct":-78,"recoverYears":"10+ years (Nasdaq regained peak only in 2015)","capitalRaised":"Telecom alone: $300bn globally in 2000; 3G licences: $150bn to govts","keyTrigger":"Fed rate hikes 1999–2000; profit reality; accounting scandals","interestRates":"Low 1990s → rising 1999–2000","fraud":"Very High (Blodget, Enron, WorldCom, accounting fraud)","keyCompanies":[{"name":"Amazon","peak":"Pre-profit 'land grab'; peak market cap $30bn+; valued on 'eyeballs'","post":"Fell 90%+ from peak; survived; sales compounded 25% p.a. post-2001; passed $100bn revenue 2015"},{"name":"AOL (merged Time Warner)","peak":"Paper-driven $350bn 'merger' at peak bubble; used inflated stock as currency","post":"AOL spun off at far below peak market cap; one of worst M&A disasters in history"},{"name":"Yahoo!","peak":"Market cap >$100bn at peak; sales <$1bn; valued on 'hits' and 'eyeballs'; share price +300% post-bubble 2002–05","post":"Google supplanted it in search; sold to Verizon for $4.5bn (2016)"},{"name":"Cisco","peak":"Briefly world's largest company by market cap (~$550bn, March 2000)","post":"Fell ~80% from peak; revenues grew but never justified 2000 valuation"},{"name":"Netscape","peak":"IPO 1995: $28→$75 first day; acquired by AOL for >$4bn (paper)","post":"Lost browser war to IE; effectively worthless as standalone"},{"name":"Boo.com","peak":"Raised $135m; founder celebrated as visionary","post":"Bankrupt in 18 months; spent all capital"},{"name":"Global Crossing","peak":"Multi-billion fibre optic network; lofty valuation","post":"Bankrupt; wrote off billions in infrastructure"},{"name":"Google (post-bubble)","peak":"Founded 1998; IPO 2004 at $85/share","post":"Dominant search/digital ad monopoly; among world's largest companies"},{"name":"Facebook (post-bubble)","peak":"Founded 2004; IPO 2012","post":"Social media/digital ad duopoly with Google; top-5 global market cap"}],"lessons":["Valuations moved: profits → revenues → 'eyeballs' → 'hits' (in that order of desperation)","Telecom sector fell -60% from peak; still -40% in 2017 vs peak","Only Google, Facebook, Amazon among 'new' companies truly justified lofty dreams — all post-bubble","150 wireless-era companies 1901: 1 paid dividends. Same ratio applied in 2000."],"analogyAI":"Current AI bubble: AI startups valued on 'GPU hours' and 'model capabilities' with no profits","investorOutcome":"Most dot-com investors: total loss. Nasdaq peak-to-trough: -78%. Telecom: -60%, still -40% in 2017. Amazon survivors: historic gains.","peakValMetric":"Nasdaq peak 5,049 (Mar 2000); Cisco $550bn market cap; Yahoo >$100bn with <$1bn revenue","companies_data":[{"name":"Amazon","peakReturn":400,"postCrash":-90,"recovery":500000},{"name":"Cisco","peakReturn":3000,"postCrash":-80,"recovery":100},{"name":"Yahoo","peakReturn":1200,"postCrash":-97,"recovery":-50},{"name":"AOL","peakReturn":800,"postCrash":-99,"recovery":0},{"name":"Netscape","peakReturn":300,"postCrash":-100,"recovery":0},{"name":"Google (IPO 2004)","peakReturn":0,"postCrash":0,"recovery":3000},{"name":"Facebook (IPO 2012)","peakReturn":0,"postCrash":0,"recovery":1500}]},"ai":{"id":"ai","era":"2020–Present","label":"Artificial Intelligence","color":"#1A1A2E","accent":"#4CC9F0","icon":"🤖","tagline":"\"This Time It's Different\" — Again?","peakYear":"TBD","crashYear":"TBD","risePct":null,"fallPct":null,"recoverYears":"TBD","capitalRaised":"Nvidia: $3.3T market cap (2024); Microsoft: $3T+ with OpenAI bet","keyTrigger":"TBD — interest rate risk, earnings reality, competitive commoditization","interestRates":"High (2024) → easing","fraud":"TBD","keyCompanies":[{"name":"Nvidia","peak":"Market cap ~$3.3T (2024); +900% since ChatGPT launch (Nov 2022); GPU monopoly on AI training","post":"TBD — AMD, custom ASICs (Google TPU, Amazon Trainium, Apple) threaten moat"},{"name":"Microsoft (OpenAI)","peak":"~$3T market cap; Azure AI revenues growing rapidly","post":"TBD — can cloud + AI moat be sustained vs Google, Amazon, Meta?"},{"name":"OpenAI (private)","peak":"~$157bn valuation (2024 fundraise); ChatGPT reached 1bn users in record time","post":"TBD — burning $5bn/yr; race to profitable scale"},{"name":"Google/Alphabet","peak":"Gemini deployment; search monopoly at risk but maintained; $2T+ market cap","post":"TBD — search revenue sustainability if LLM answers replace clicks"},{"name":"Meta (Llama)","peak":"Open-source Llama model as moat disruptor; ad revenue strong","post":"TBD — open-source commoditization strategy could undermine rivals"},{"name":"1,000+ AI startups","peak":"Collectively valued $100bn+ in 2023–24 funding rounds; pitched on model benchmarks","post":"TBD — Historical base rate: ~1–2% survival to dominant positions"}],"lessons":["Historical parallel: Railway mania (capex > returns); Radio boom (concept stocks); Dot-com (eyeballs/hits metrics)","Key question: Who captures value — foundation model labs, cloud hyperscalers, or application layer?","Pattern: Easy money + transformative tech + new metrics = bubble conditions","AI 'picks & shovels' (Nvidia) historically safer than pure application plays","Antitrust risk rising — Google, Microsoft, Apple all under scrutiny"],"analogyAI":"THIS IS AI — the current episode itself","investorOutcome":"TBD — Nvidia peak investors may face RCA-style correction; hyperscalers likely to survive but at lower multiples","peakValMetric":"Nvidia P/E ~40× peak (2024); OpenAI valued at 100×+ projected revenues","companies_data":[{"name":"Nvidia","peakReturn":900,"postCrash":null,"recovery":null},{"name":"Microsoft","peakReturn":150,"postCrash":null,"recovery":null},{"name":"Google","peakReturn":100,"postCrash":null,"recovery":null},{"name":"Meta","peakReturn":200,"postCrash":null,"recovery":null},{"name":"AI Startups","peakReturn":300,"postCrash":null,"recovery":null}]}},"BUBBLE_KEYS":["canals","railways","usRailroads","telegraph","telephone","electricLight","oil","automobile","radio","computers","pcSemiconductor","internet","ai"],"BUBBLE_SCORE_DATA":[{"axis":"Mania Intensity","canals":40,"railways":80,"usRailroads":70,"telegram":50,"telephone":60,"electric":55,"oil":45,"auto":65,"radio":90,"computers":50,"pc":75,"internet":100,"ai":70},{"axis":"Fraud Level","canals":20,"railways":85,"usRailroads":90,"telegram":40,"telephone":20,"electric":45,"oil":70,"auto":50,"radio":95,"computers":20,"pc":45,"internet":90,"ai":30},{"axis":"Capital Waste","canals":60,"railways":90,"usRailroads":80,"telegram":50,"telephone":40,"electric":55,"oil":30,"auto":70,"radio":75,"computers":35,"pc":60,"internet":95,"ai":40},{"axis":"Investor Loss","canals":75,"railways":90,"usRailroads":80,"telegram":70,"telephone":30,"electric":65,"oil":25,"auto":85,"radio":95,"computers":50,"pc":75,"internet":90,"ai":50},{"axis":"Tech Impact","canals":70,"railways":90,"usRailroads":80,"telegram":75,"telephone":90,"electric":85,"oil":85,"auto":90,"radio":70,"computers":90,"pc":85,"internet":95,"ai":80}],"MACRO_COMPARISON":[{"bubble":"Canals","era":"1790-1850","peakGain":"+100%","crash":"-80%","recovery":"Never","capRaised":"£12m","keyCompany":"Grand Junction","keyCompanyReturn":"−75% post peak","fraudLevel":"Low","interestRateTrigger":"Yes (Railways cheaper)","winner":"Railways (competitor)"},{"bubble":"Railways (UK)","era":"1825-1850","peakGain":"+150%","crash":"-85%","recovery":">50 yrs","capRaised":"£132m (1846)","keyCompany":"York & N. Midland","keyCompanyReturn":"−90% (fraud)","fraudLevel":"High","interestRateTrigger":"Yes (2.5%→5%)","winner":"Great Western (survivor)"},{"bubble":"US Railroads","era":"1850-1900","peakGain":"+600%","crash":"-70%","recovery":"10-20 yrs","capRaised":"$600m+","keyCompany":"NY Central","keyCompanyReturn":"$50→$600→collapse","fraudLevel":"Very High","interestRateTrigger":"Yes (1873, 1893)","winner":"Vanderbilt (insider)"},{"bubble":"Telegraph / WU","era":"1844-1900","peakGain":"+200%","crash":"-90%","recovery":"Never","capRaised":"$225m (rivals)","keyCompany":"Western Union","keyCompanyReturn":"−90% vs telephone","fraudLevel":"Moderate","interestRateTrigger":"No (technology)","winner":"AT&T / Bell"},{"bubble":"Telephone / AT&T","era":"1876-1920","peakGain":"+1,000%","crash":"-50%","recovery":"5-10 yrs","capRaised":"$130m (1907 debt)","keyCompany":"American Bell/AT&T","keyCompanyReturn":"5× in 20 yrs (patent era)","fraudLevel":"Low","interestRateTrigger":"Yes (1907)","winner":"AT&T (patent moat)"},{"bubble":"Electric Light","era":"1878-1900","peakGain":"+300%","crash":"-85%","recovery":"GE dominant by 1892","capRaised":"Hundreds of millions","keyCompany":"Brush Electric","keyCompanyReturn":"−90% (arc lost to incandescent)","fraudLevel":"Moderate","interestRateTrigger":"No (technology war)","winner":"GE (post-1892 merger)"},{"bubble":"Oil / Std. Oil","era":"1859-1911","peakGain":"+400%","crash":"-60% (1866)","recovery":"Rockefeller consolidated","capRaised":"Self-funded","keyCompany":"Standard Oil","keyCompanyReturn":"Exceptional — 15-20% ROA; 7% yield","fraudLevel":"High (predatory)","interestRateTrigger":"Partial","winner":"Standard Oil (then spinoffs)"},{"bubble":"Automobiles","era":"1895-1930","peakGain":"+3,550× (Ford private)","crash":"-90%+ (1929)","recovery":"10-15 yrs (GM/Ford)","capRaised":"Hundreds of millions","keyCompany":"Ford Motor (private)","keyCompanyReturn":"$100→$355,000 (inaccessible)","fraudLevel":"Moderate","interestRateTrigger":"Yes (1929 Depression)","winner":"Ford, GM, Chrysler"},{"bubble":"Radio / RCA","era":"1895-1935","peakGain":"+500%","crash":"-97% (post 1929)","recovery":"15+ yrs","capRaised":"$345m+ (incl. scams)","keyCompany":"RCA","keyCompanyReturn":"−97% from 1929 peak","fraudLevel":"Very High","interestRateTrigger":"Yes (1929)","winner":"RCA (eventually, w/ TV)"},{"bubble":"Computers / IBM","era":"1950-1990","peakGain":"+1,000%","crash":"-60%","recovery":"Gerstner era (1993+)","capRaised":"Billions","keyCompany":"IBM","keyCompanyReturn":"+1,000% (1950-70); then -60%","fraudLevel":"Low","interestRateTrigger":"Partial","winner":"IBM (restructured)"},{"bubble":"PC / Semiconductors","era":"1975-2002","peakGain":"+2,000%","crash":"-80%","recovery":"10-15 yrs","capRaised":"Billions","keyCompany":"Microsoft / Intel","keyCompanyReturn":"MSFT: +2,000% to 2000; then -65%","fraudLevel":"Moderate","interestRateTrigger":"Yes (1999-2000)","winner":"Microsoft, Intel (long run)"},{"bubble":"Internet / Dot-Com","era":"1994-2010","peakGain":"+400% (Nasdaq)","crash":"-78% (Nasdaq)","recovery":"10+ yrs (2015)","capRaised":"$300bn telecom alone","keyCompany":"Cisco ($550bn peak)","keyCompanyReturn":"−80% post 2000 peak","fraudLevel":"Very High","interestRateTrigger":"Yes (Fed hikes 2000)","winner":"Google, Amazon, Facebook (post-bubble)"},{"bubble":"AI (2020–?)","era":"2020–TBD","peakGain":"+900% (Nvidia)","crash":"TBD","recovery":"TBD","capRaised":"$500bn+ committed","keyCompany":"Nvidia ($3.3T peak)","keyCompanyReturn":"+900% since Nov 2022","fraudLevel":"TBD","interestRateTrigger":"TBD","winner":"TBD"}],"WINNERS_LOSERS":[{"bubble":"Railways (UK)","bestStock":"Great Western Railway","bestReturn":"Positive dividends over 50 yrs","worstStock":"York & N. Midland (Hudson)","worstReturn":"−90% + fraud","survivorTheme":"Quality operations, no fraud"},{"bubble":"US Railroads","bestStock":"NY Central (Vanderbilt)","bestReturn":"$50→$600 (early phase)","worstStock":"Erie Railroad (Gould/Fisk)","worstReturn":"Near total loss from manipulation","survivorTheme":"Operational control + monopoly routes"},{"bubble":"Telegraph","bestStock":"Western Union (peak era)","bestReturn":"+200% before telephone","worstStock":"American Union (Gould)","worstReturn":"Absorbed at loss","survivorTheme":"No survivor — technology replaced all"},{"bubble":"Telephone","bestStock":"American Bell/AT&T","bestReturn":"5× in 20 yrs; then 2× next 20","worstStock":"Independent challengers (1,700+)","worstReturn":"~100% loss (most)","survivorTheme":"Patent protection + regulatory compromise"},{"bubble":"Electric Light","bestStock":"GE (post-1892 merger)","bestReturn":"Century-long compounder","worstStock":"Brush Electric (arc lighting)","worstReturn":"−90% within 3 years","survivorTheme":"Winning the technology standard (AC/incandescent)"},{"bubble":"Oil","bestStock":"Standard Oil / Chevron","bestReturn":"30%+ NI CAGR 1911–20; exceptional multi-decade","worstStock":"Early Pennsylvania wildcatters","worstReturn":"Oil prices −90% in 1866 crash","survivorTheme":"Cost-curve dominance + self-funding"},{"bubble":"Automobiles","bestStock":"Ford Motor (private)","bestReturn":"$100→$355,000 (3,550×)","worstStock":"Duryea (first mover)","worstReturn":"Company sold within 5 years of winning first race","survivorTheme":"Cost leadership + mass market (Model T)"},{"bubble":"Radio / RCA","bestStock":"RCA (long run)","bestReturn":"Explosive 1920s growth; TV franchise","worstStock":"De Forest / Am. Wireless","worstReturn":"$50→$0.85 (1907); eventual zero","survivorTheme":"Government-backed patent monopoly"},{"bubble":"Computers","bestStock":"IBM (1950s–70s)","bestReturn":"Near-exponential NI growth 20 yrs","worstStock":"Sperry/Unisys","worstReturn":"−80%; merger destruction","survivorTheme":"Leasing model + dominant sales culture"},{"bubble":"PC / Semiconductors","bestStock":"Microsoft / Intel","bestReturn":"+2,000% to 2000 peak","worstStock":"Lotus Corporation","worstReturn":"Absorbed by IBM; product obsoleted","survivorTheme":"Control OS (MSFT) or branded chip (Intel)"},{"bubble":"Internet","bestStock":"Amazon (long run)","bestReturn":"−90% then +50,000% from 2001 lows","worstStock":"AOL / Boo.com / Global Crossing","worstReturn":"Near-total loss","survivorTheme":"Real revenue growth + balance sheet survival"},{"bubble":"AI (TBD)","bestStock":"Nvidia (to date)","bestReturn":"+900% Nov 2022–2024","worstStock":"TBD (most AI startups)","worstReturn":"TBD","survivorTheme":"TBD — picks & shovels historically safer"}],"STAGE_DATA":[{"stage":"1. Concept & Feasibility","description":"Inventor demonstrates technology; small groups racing to prove viability","examples":"Trevithick (steam), Bell (telephone), Marconi (radio), Berners-Lee (WWW)","aiParallel":"GPT-3 (2020), AlphaFold, early diffusion models"},{"stage":"2. Early Commercialisation","description":"First companies formed; patent races; government involvement; initial stock issuance","examples":"First railways (1825–35), Bell Telephone (1876), Edison Electric (1878), early ISPs (1993–95)","aiParallel":"OpenAI / Anthropic / Mistral founding; GPU clusters; first API products (2022–23)"},{"stage":"3. Bubble & Mania","description":"Easy money + positive momentum; metrics shift from profits to growth; press fever; IPO boom; fraud emerges","examples":"Railway mania 1845; Radio boom 1920s; Dot-com 1998–2000","aiParallel":"2023–24: Nvidia +900%; AI startup funding at $50bn+/yr; AI 'eyeball' metrics"},{"stage":"4. Crash & Consolidation","description":"Rate hike or profit reality triggers crash; weak players bankrupt; strong balance sheets acquire; infrastructure remains","examples":"Railway bust 1847; 1929 Crash; Dot-com bust 2000–02","aiParallel":"TBD — rising interest costs; OpenAI burn rate; commoditization of base models"},{"stage":"5. Mature Phase — True Winners Emerge","description":"Market structure settles; often 2–3 dominant players; long-run economic value finally delivered; some 'late' companies become biggest winners","examples":"GE (electrics), AT&T (telephone), IBM (computers), Google/Amazon/Facebook (internet)","aiParallel":"TBD — likely hyperscalers + 1–2 foundation model labs; application winners unknown"}]};
+const C={cyan:"#4CC9F0",gold:"#C4A882",green:"#6BBA8C",red:"#E07070",orange:"#E8A878",mut:"#8898AA"};
+
+/* =========== Dot-Com vs AI dataset (from TMT regime-shift study) =========== */
+const DC = {
+  years:[1995,1996,1997,1998,1999,2000,2001,2002,2003,2004,2005,2006,2007],
+  regions:[
+    {name:"US Tech (NASDAQ)", color:"#4CC9F0", r:[39.9,22.7,21.6,39.6,85.6,-39.3,-21.1,-31.5,50.0,8.6,1.4,9.5,9.8]},
+    {name:"US (S&P 500)",      color:"#C4A882", r:[34.1,20.3,31.0,26.7,19.5,-9.1,-11.9,-22.1,26.4,9.0,3.0,13.6,3.5]},
+    {name:"UK (FTSE 100)",     color:"#8898AA", r:[20.4,11.6,24.7,14.5,17.8,-10.2,-16.2,-24.5,13.6,7.5,16.7,10.7,3.8]},
+    {name:"SE Asia (ex-JP)",   color:"#6BBA8C", r:[10.7,-10.5,-43.0,-14.3,68.5,-28.4,-6.2,-6.8,48.6,25.6,17.1,28.5,36.5]},
+    {name:"Latin America",     color:"#E8A878", r:[-6.2,16.7,24.4,-35.1,56.1,-13.5,-10.8,-23.1,56.5,34.8,44.5,38.6,47.0]}
+  ],
+  parallel:[
+    ["The lead trade","NASDAQ +85.6% in 1999 alone; priced on 'eyeballs &amp; clicks'","Concentrated US big-tech / 'Mag 7' AI trade; priced on benchmarks &amp; compute"],
+    ["The physical proxy","Finland/Nokia; SE Asia (Taiwan, Korea) network-hardware buildout","Taiwan (TSMC) &amp; South Korea (Samsung / SK Hynix) &mdash; AI-infrastructure proxies"],
+    ["The 'starved' laggards","UK/Europe value; crisis-scarred EM (SE Asia, LatAm); oil ~$10/bbl","Low-P/E value regions &amp; EM (Latin America, India)"],
+    ["Valuation signal","Price-to-eyeballs; infinite-TAM stories","Nvidia P/E ~40&times;; OpenAI ~100&times;+ projected revenue"],
+    ["Crash trigger","Rate hikes + earnings reality &mdash; burst Mar 2000","Rate risk, earnings reality, model commoditization (TBD)"],
+    ["Diversification in the crash","Correlations spiked to 0.85&ndash;0.99 &mdash; no escape","Expect the same Phase-1 global flush; no day-one decoupling"],
+    ["What worked afterwards","2003&ndash;07 EM super-cycle; hardware proxies; real assets; weak USD","Phase-2 rotation: low-P/E EM &amp; real assets, softer DXY tailwind"]
+  ]
+};
+
+/* ---------- tabs ---------- */
+document.getElementById("tabs").addEventListener("click",e=>{
+  const t=e.target.closest(".tab"); if(!t) return;
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));
+  document.querySelectorAll(".view").forEach(x=>x.classList.remove("show"));
+  t.classList.add("active");
+  document.getElementById("v-"+t.dataset.v).classList.add("show");
+  window.scrollTo({top:0,behavior:"smooth"});
+});
+
+/* ---------- overview: crash bars ---------- */
+(function(){
+  const rows = D.BUBBLE_KEYS.map(k=>D.BUBBLES[k]).filter(b=>b.fallPct!=null)
+      .map(b=>({label:b.label,v:Math.abs(b.fallPct)})).sort((a,b)=>b.v-a.v);
+  const col=v=> v>=85?C.red : v>=65?C.orange : C.gold;
+  document.getElementById("crashBars").innerHTML = rows.map(r=>`
+    <div class="barrow"><div class="lab">${r.label}</div>
+      <div class="bartrack"><div class="barfill" style="width:${r.v}%;background:${col(r.v)}"></div></div>
+      <div class="barval neg">&minus;${r.v}%</div></div>`).join("") +
+    `<div class="barrow"><div class="lab" style="color:${C.cyan}">AI (2020&ndash;?)</div>
+       <div class="bartrack"><div class="barfill" style="width:6%;background:${C.cyan};opacity:.4"></div></div>
+       <div class="barval tbd">TBD</div></div>`;
+})();
+
+/* ---------- overview: gain bars (log) ---------- */
+(function(){
+  const g=[["Ford (private)",355000],["PC / Microsoft",2000],["Telephone",1000],["Computers / IBM",1000],
+    ["AI / Nvidia",900],["US Railroads",600],["Radio",500],["Automobiles",500],["Dot-Com Nasdaq",400],["Electric",300]]
+    .sort((a,b)=>b[1]-a[1]);
+  const L=v=>Math.log10(v), lo=L(100), hi=L(400000);
+  document.getElementById("gainBars").innerHTML=g.map(([n,v])=>{
+    const w=Math.max(4,(L(v)-lo)/(hi-lo)*100), isAI=n.indexOf("Nvidia")>=0;
+    return `<div class="barrow"><div class="lab">${n}</div>
+      <div class="bartrack"><div class="barfill" style="width:${w}%;background:${isAI?C.cyan:C.green}"></div></div>
+      <div class="barval pos">+${v.toLocaleString()}%</div></div>`;}).join("");
+})();
+
+/* ---------- dot-com: cumulative line chart (inline SVG) ---------- */
+function idxPath(r){let v=100,o=[100];r.forEach(x=>{v*=1+x/100;o.push(v);});return o;}
+function buildLine(){
+  const P=DC.regions.map(rg=>({name:rg.name,color:rg.color,pts:idxPath(rg.r)}));
+  const allmax=Math.max(...P.flatMap(p=>p.pts));
+  const max=Math.ceil(allmax/100)*100;
+  const W=820,H=380,padL=44,padR=16,padT=18,padB=44,n=P[0].pts.length;
+  const plotW=W-padL-padR, plotH=H-padT-padB;
+  const X=i=>padL+i/(n-1)*plotW, Y=v=>padT+(1-v/max)*plotH;
+  let g="";
+  for(let v=0;v<=max;v+=100){g+=`<line x1="${padL}" y1="${Y(v).toFixed(1)}" x2="${W-padR}" y2="${Y(v).toFixed(1)}" stroke="#1b2540" stroke-width="1"/>`+
+    `<text x="${padL-6}" y="${(Y(v)+4).toFixed(1)}" fill="#5b6b82" font-size="11" text-anchor="end">${v}</text>`;}
+  const yearOf=i=> i===0?1994:DC.years[i-1];
+  for(let i=0;i<n;i++){ if(i%2===0||i===n-1){ g+=`<text x="${X(i).toFixed(1)}" y="${H-padB+18}" fill="#5b6b82" font-size="11" text-anchor="middle">${yearOf(i)}</text>`; }}
+  const bx=X(5).toFixed(1);
+  g+=`<line x1="${bx}" y1="${padT}" x2="${bx}" y2="${H-padB}" stroke="${C.red}" stroke-width="1" stroke-dasharray="4 4" opacity="0.75"/>`+
+     `<text x="${(X(5)+5).toFixed(1)}" y="${padT+12}" fill="${C.red}" font-size="10">Bubble bursts &middot; Mar 2000</text>`;
+  P.forEach(p=>{ const d=p.pts.map((v,i)=>`${X(i).toFixed(1)},${Y(v).toFixed(1)}`).join(" ");
+    g+=`<polyline points="${d}" fill="none" stroke="${p.color}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>`;
+    const ev=p.pts[p.pts.length-1]; g+=`<circle cx="${X(n-1).toFixed(1)}" cy="${Y(ev).toFixed(1)}" r="3" fill="${p.color}"/>`; });
+  document.getElementById("lineChart").innerHTML=
+    `<svg viewBox="0 0 ${W} ${H}" width="100%" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${g}</svg>`;
+  document.getElementById("lineLegend").innerHTML=P.map(p=>`<span><i style="background:${p.color}"></i>${p.name}</span>`).join("");
+}
+buildLine();
+
+/* ---------- dot-com: phase tables ---------- */
+function phaseTable(elId,a,b){
+  const yrs=DC.years.slice(a,b+1);
+  let h="<thead><tr><th>Market / Region</th>"+yrs.map(y=>`<th>${y}</th>`).join("")+"</tr></thead><tbody>";
+  DC.regions.forEach(rg=>{
+    h+=`<tr><td style="color:${rg.color};font-weight:700;white-space:nowrap">${rg.name}</td>`+
+       rg.r.slice(a,b+1).map(v=>`<td class="${v>=0?'pos':'neg'}">${v>=0?'+':'&minus;'}${Math.abs(v).toFixed(1)}%</td>`).join("")+"</tr>";
+  });
+  document.getElementById(elId).innerHTML=h+"</tbody>";
+}
+phaseTable("t-runup",0,4);
+phaseTable("t-melt",5,8);
+phaseTable("t-decoup",8,12);
+
+/* ---------- dot-com: parallel table ---------- */
+(function(){
+  let h="<thead><tr><th>Dimension</th><th>Dot-Com / TMT (2000)</th><th>AI Era (today)</th></tr></thead><tbody>";
+  DC.parallel.forEach(r=>{ h+=`<tr><td>${r[0]}</td><td class="dc">${r[1]}</td><td class="aic">${r[2]}</td></tr>`; });
+  document.getElementById("parTable").innerHTML=h+"</tbody>";
+})();
+
+/* ---------- master table ---------- */
+(function(){
+  const cols=[["bubble","Bubble"],["era","Era"],["peakGain","Peak Gain"],["crash","Crash"],
+    ["recovery","Recovery"],["keyCompany","Key Company"],["interestRateTrigger","Rate Trigger"],["winner","Long-run Winner"]];
+  let h="<thead><tr>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr></thead><tbody>";
+  D.MACRO_COMPARISON.forEach(r=>{
+    const ai=r.bubble.indexOf("AI")===0;
+    h+=`<tr class="${ai?'rowAI':''}">`+cols.map(c=>{
+      let v=r[c[0]]||"";
+      if(c[0]==="peakGain") v=`<span class="pos">${v}</span>`;
+      if(c[0]==="crash") v= v==="TBD"?`<span class="tbd">TBD</span>`:`<span class="neg">${v}</span>`;
+      return `<td>${v}</td>`;
+    }).join("")+"</tr>";
+  });
+  document.getElementById("macroTable").innerHTML=h+"</tbody>";
+})();
+
+/* ---------- winners/losers ---------- */
+(function(){
+  const cols=[["bubble","Cycle"],["bestStock","Best Survivor"],["bestReturn","Outcome"],
+    ["worstStock","Biggest Loser"],["worstReturn","Outcome"],["survivorTheme","Why They Survived"]];
+  let h="<thead><tr>"+cols.map(c=>`<th>${c[1]}</th>`).join("")+"</tr></thead><tbody>";
+  D.WINNERS_LOSERS.forEach(r=>{
+    h+="<tr>"+cols.map(c=>{
+      let v=r[c[0]]||"";
+      if(c[0]==="bestReturn") v=`<span class="pos">${v}</span>`;
+      if(c[0]==="worstReturn") v=`<span class="neg">${v}</span>`;
+      return `<td>${v}</td>`;
+    }).join("")+"</tr>";
+  });
+  document.getElementById("wlTable").innerHTML=h+"</tbody>";
+})();
+
+/* ---------- stages ---------- */
+(function(){
+  const cols=[C.cyan,C.green,C.gold,C.orange,C.red];
+  document.getElementById("stages").innerHTML=D.STAGE_DATA.map((s,i)=>`
+    <div class="stage">
+      <div class="stagenum" style="background:${cols[i]}">${i+1}</div>
+      <div>
+        <h3>${s.stage.replace(/^\d+\.\s*/,'')}${i===1?'<span class="aihere">AI IS ~HERE</span>':''}</h3>
+        <p>${s.description}</p>
+        <p style="color:#6b7b92">Historic: ${s.examples}</p>
+        <div class="ai">&#9654; AI parallel: ${s.aiParallel}</div>
+      </div>
+    </div>`).join("");
+})();
+
+/* ---------- detail explorer ---------- */
+(function(){
+  const chips=document.getElementById("chips"), body=document.getElementById("detailBody");
+  D.BUBBLE_KEYS.forEach((k,i)=>{
+    const b=D.BUBBLES[k];
+    const c=document.createElement("div");
+    c.className="chip"+(i===D.BUBBLE_KEYS.length-1?" active":"");
+    c.innerHTML=`<span class="dot" style="background:${b.accent}"></span>${b.label}`;
+    c.onclick=()=>{document.querySelectorAll(".chip").forEach(x=>x.classList.remove("active"));c.classList.add("active");render(k);};
+    chips.appendChild(c);
+  });
+  function fr(lvl){lvl=(lvl||"").toLowerCase();
+    if(lvl.indexOf("very high")>=0||lvl.indexOf("high")>=0)return C.red;
+    if(lvl.indexOf("moderate")>=0||lvl.indexOf("medium")>=0)return C.orange;
+    if(lvl.indexOf("tbd")>=0)return C.cyan; return C.green;}
+  function render(k){
+    const b=D.BUBBLES[k];
+    const cmax=Math.max(...b.companies_data.map(c=>Math.abs(c.peakReturn||0)),100);
+    body.innerHTML=`
+    <div class="card">
+      <h2>${b.label} <span style="color:var(--mut);font-weight:400;font-size:14px">&middot; ${b.era}</span></h2>
+      <p class="csub">${b.tagline}</p>
+      <div class="dgrid">
+        <div class="metric"><div class="k">Peak Gain</div><div class="v pos">${b.risePct!=null?'+'+b.risePct+'%':'TBD'}</div></div>
+        <div class="metric"><div class="k">Crash</div><div class="v neg">${b.fallPct!=null?b.fallPct+'%':'TBD'}</div></div>
+        <div class="metric"><div class="k">Recovery</div><div class="v">${b.recoverYears}</div></div>
+        <div class="metric"><div class="k">Fraud Level</div><div class="v"><span class="pill" style="background:${fr(b.fraud)}22;color:${fr(b.fraud)}">${b.fraud}</span></div></div>
+      </div>
+      <div class="split" style="margin-top:14px">
+        <div class="metric"><div class="k">Capital Raised</div><div class="v" style="font-size:13px">${b.capitalRaised}</div></div>
+        <div class="metric"><div class="k">Interest Rates</div><div class="v" style="font-size:13px">${b.interestRates}</div></div>
+      </div>
+      <div class="metric" style="margin-top:12px"><div class="k">Crash Trigger</div><div class="v" style="font-size:13px">${b.keyTrigger}</div></div>
+    </div>
+    <div class="split">
+      <div class="card">
+        <h2 style="font-size:16px">Company Returns (peak)</h2>
+        <div class="bars">${b.companies_data.map(c=>{
+          const v=c.peakReturn||0, w=Math.max(4,Math.abs(v)/cmax*100);
+          return `<div class="barrow"><div class="lab">${c.name}</div>
+            <div class="bartrack"><div class="barfill" style="width:${w}%;background:${C.green}"></div></div>
+            <div class="barval pos">+${v}%</div></div>`;}).join("")}</div>
+      </div>
+      <div class="card">
+        <h2 style="font-size:16px">Key Players</h2>
+        ${b.keyCompanies.map(c=>`<div class="co"><div class="nm">${c.name}</div><div class="pk">Peak: ${c.peak}</div><div class="ps">After: ${c.post}</div></div>`).join("")}
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="font-size:16px">Lessons for Today</h2>
+      <ul class="lessons">${b.lessons.map(l=>`<li>${l}</li>`).join("")}</ul>
+      <div class="metric" style="margin-top:14px;border-color:${C.cyan}"><div class="k" style="color:${C.cyan}">AI Analogy</div><div class="v" style="font-size:13px;color:${C.cyan}">${b.analogyAI}</div></div>
+      <div class="metric" style="margin-top:10px"><div class="k">Investor Outcome</div><div class="v" style="font-size:13px">${b.investorOutcome}</div></div>
+    </div>`;
+  }
+  render(D.BUBBLE_KEYS[D.BUBBLE_KEYS.length-1]);
+})();
+</script>
+</body>
+</html>
